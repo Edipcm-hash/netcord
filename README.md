@@ -5,7 +5,7 @@
 > C# NestCore supervisor. See **[NestOfNET](https://github.com/Edipcm-hash/NestOfNET)**. This
 > NetCord documentation is kept as the legacy reference.
 
-# NetCord
+# NetCord — with Cable Engine
 
 **A tunnel for one browser.** One click, and only the computer's **default browser** gets past
 network blocks; everything else keeps going direct.
@@ -239,3 +239,4 @@ affiliated with Discord, Cloudflare or Brave/Google/Mozilla. WARP is a free Clou
 with no guarantee of availability.
 
 MIT licensed.
+

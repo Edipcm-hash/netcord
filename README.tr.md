@@ -5,7 +5,7 @@ Türkçe | **[English](README.md)**
 > gözcüsü ile. **[NestOfNET](https://github.com/Edipcm-hash/NestOfNET)** · Bu NetCord belgesi eski
 > sürüm referansı olarak saklanır.
 
-# NetCord
+# NetCord — with Cable Engine
 
 **Tarayıcıya özel tünel.** Tek tıkla, yalnızca bilgisayarın **varsayılan tarayıcısı** erişim
 engellerini aşar; geri kalan her şey doğrudan gitmeye devam eder.
@@ -232,3 +232,4 @@ Discord, Cloudflare veya Brave/Google/Mozilla ile bağlantılı değildir. WARP 
 Cloudflare servisidir, çalışma garantisi yoktur.
 
 MIT lisanslı.
+
