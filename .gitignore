@@ -1,0 +1,12 @@
+# generated binaries and runtime data
+bin/
+dist/*
+!dist/NetCord.exe
+*.log
+config.json
+account.json
+dns-backup.json
+ui.json
+crash.log
+__pycache__/
+*.tmp

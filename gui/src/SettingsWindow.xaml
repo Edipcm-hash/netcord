@@ -1,0 +1,114 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      x:Name="SettingsRoot" Width="640">
+
+    <ScrollViewer x:Name="SettingsScroll" VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="22,20,22,18">
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock x:Name="SettingsTitle" Text="Ayarlar" FontFamily="{StaticResource DisplayFont}"
+                           FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                <TextBlock x:Name="SettingsSubtitle" Tag="dyn" Text="NetCord" FontSize="11.5" Margin="0,4,0,0"
+                           Foreground="{StaticResource TextFaintBrush}"/>
+            </StackPanel>
+            <Button x:Name="SettingsClose" Grid.Column="1" Style="{StaticResource GhostButton}" Content="Kapat"
+                    Width="96" Height="32" VerticalAlignment="Top"/>
+        </Grid>
+
+        <Border Style="{StaticResource Divider}" Margin="0,16,0,0"/>
+
+        <TextBlock Style="{StaticResource SectionLabel}" Text="DİL" Margin="0,16,0,0"/>
+        <Border Style="{StaticResource SegmentedHost}" Margin="0,7,0,0" HorizontalAlignment="Left" Padding="2">
+            <StackPanel Orientation="Horizontal">
+                <RadioButton x:Name="LanguageTr" Style="{StaticResource SegmentRadio}" Content="Türkçe"
+                             GroupName="Language" Height="28"/>
+                <RadioButton x:Name="LanguageEn" Style="{StaticResource SegmentRadio}" Content="İngilizce"
+                             GroupName="Language" Height="28"/>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Style="{StaticResource SectionLabel}" Text="TÜNEL MODU" Margin="0,18,0,0"/>
+        <Border Style="{StaticResource SegmentedHost}" Margin="0,7,0,0" HorizontalAlignment="Left" Padding="2">
+            <StackPanel Orientation="Horizontal">
+                <RadioButton x:Name="ModeAuto" Style="{StaticResource SegmentRadio}" Content="Otomatik"
+                             GroupName="Mode" Height="28" MinWidth="96" ToolTip="Önce WARP dener, engelliyse DPI'a geçer"/>
+                <RadioButton x:Name="ModeWarp" Style="{StaticResource SegmentRadio}" Content="WARP"
+                             GroupName="Mode" Height="28" MinWidth="96"/>
+                <RadioButton x:Name="ModeDpi" Style="{StaticResource SegmentRadio}" Content="DPI"
+                             GroupName="Mode" Height="28" MinWidth="96"/>
+            </StackPanel>
+        </Border>
+        <TextBlock Style="{StaticResource Faint}" Margin="0,7,0,0" LineHeight="17"
+                   Text="Önce WARP denenir, engelliyse DPI motoruna geçilir."/>
+
+        <TextBlock Style="{StaticResource SectionLabel}" Text="UYGULAMA" Margin="0,18,0,0"/>
+        <CheckBox x:Name="SwitchTray" Style="{StaticResource SwitchCheck}" Margin="0,12,0,0"
+                  Content="Tepsi simgesi"/>
+        <CheckBox x:Name="SwitchNotify" Style="{StaticResource SwitchCheck}" Margin="0,11,0,0"
+                  Content="Bildirimler"/>
+        <CheckBox x:Name="SwitchMinimize" Style="{StaticResource SwitchCheck}" Margin="0,11,0,0"
+                  Content="Küçültünce tepsiye in"/>
+        <CheckBox x:Name="SwitchAutoHeal" Style="{StaticResource SwitchCheck}" Margin="0,11,0,0"
+                  Content="Otomatik onarım"/>
+        <TextBlock x:Name="AutoHealNote" Style="{StaticResource Faint}" Margin="44,6,0,0"
+                   Text="Sorun görüldüğünde onarımı kendisi çalıştırır."/>
+
+        <Border Style="{StaticResource Divider}" Margin="0,17,0,0"/>
+
+        <TextBlock Style="{StaticResource SectionLabel}" Text="KURULUM" Margin="0,15,0,0"/>
+        <TextBlock x:Name="InstallNote" Tag="dyn" Style="{StaticResource Faint}" Margin="0,7,0,0" LineHeight="17"
+                   TextWrapping="Wrap"
+                   Text="Bu makineye kurulu değil. Kurulum, Başlat menüsüne kısayol ekler (yönetici gerekmez)."/>
+        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+            <Button x:Name="InstallBtn" Style="{StaticResource GhostButton}" Content="Bu makineye kur"
+                    Width="190" Height="32"/>
+            <Button x:Name="RemoveInstallBtn" Style="{StaticResource GhostButton}" Content="Kaldır"
+                    Width="100" Height="32" Margin="8,0,0,0"/>
+        </StackPanel>
+        <Button x:Name="UninstallTunnelBtn" Style="{StaticResource DangerButton}" Content="Tüneli kaldır"
+                Width="160" Height="32" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+
+        <Border Style="{StaticResource Divider}" Margin="0,17,0,0"/>
+
+        <TextBlock Style="{StaticResource SectionLabel}" Text="HAKKINDA" Margin="0,15,0,0"/>
+        <Grid Margin="0,9,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="118"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="24"/>
+                <RowDefinition Height="24"/>
+                <RowDefinition Height="24"/>
+                <RowDefinition Height="24"/>
+                <RowDefinition Height="24"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="Sürüm" Style="{StaticResource Faint}" VerticalAlignment="Center"/>
+            <TextBlock x:Name="AboutVersion" Tag="dyn" Grid.Column="1" FontSize="12" VerticalAlignment="Center"
+                       Foreground="{StaticResource TextBrush}"/>
+            <TextBlock Grid.Row="1" Text="Motor" Style="{StaticResource Faint}" VerticalAlignment="Center"/>
+            <TextBlock x:Name="AboutEngine" Tag="dyn" Grid.Row="1" Grid.Column="1" FontSize="11.5" VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis" Foreground="{StaticResource TextDimBrush}"/>
+            <TextBlock Grid.Row="2" Text="Tarayıcı" Style="{StaticResource Faint}" VerticalAlignment="Center"/>
+            <TextBlock x:Name="AboutBrowser" Tag="dyn" Grid.Row="2" Grid.Column="1" FontSize="11.5" VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis" Foreground="{StaticResource TextDimBrush}"/>
+            <TextBlock Grid.Row="3" Text="Ayarlar dosyası" Style="{StaticResource Faint}" VerticalAlignment="Center"/>
+            <TextBlock x:Name="AboutSettingsPath" Tag="dyn" Grid.Row="3" Grid.Column="1" FontSize="11.5"
+                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                       Foreground="{StaticResource TextDimBrush}"/>
+            <TextBlock Grid.Row="4" Text="İmza" Style="{StaticResource Faint}" VerticalAlignment="Center"/>
+            <TextBlock x:Name="AboutSignature" Tag="dyn" Grid.Row="4" Grid.Column="1" FontSize="11.5"
+                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                       Foreground="{StaticResource TextDimBrush}"/>
+        </Grid>
+        <TextBlock x:Name="PortableNote" Tag="dyn" Style="{StaticResource Faint}" Margin="0,10,0,0" LineHeight="17"
+                   Text=""/>
+    </StackPanel>
+    </ScrollViewer>
+</Grid>
