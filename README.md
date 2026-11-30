@@ -1,174 +1,189 @@
+**[Türkçe](README.tr.md)** | English
+
+> **NestOfNET is the merged successor of WarpCord and NetCord.** One app, one engine and one
+> scope for Discord, the default browser and your own apps — with a new aurora UI and a native
+> C# NestCore supervisor. See **[NestOfNET](https://github.com/Edipcm-hash/NestOfNET)**. This
+> NetCord documentation is kept as the legacy reference.
+
 # NetCord
 
-**Tarayıcıya özel tünel.** Tek tıkla, yalnızca bilgisayarın **varsayılan tarayıcısı** erişim
-engellerini aşar; geri kalan her şey doğrudan gitmeye devam eder.
+**A tunnel for one browser.** One click, and only the computer's **default browser** gets past
+network blocks; everything else keeps going direct.
 
-WarpCord'un kardeşi ama ayrı bir uygulama: WarpCord Discord'u tüneller, NetCord **tarayıcıyı**
-tüneller. VPS yok, hesap yok, tüm cihazı VPN'e sokmak yok. Windows 10/11 (64-bit), yönetici
-hakkı ve internet yeterli. **Python ve .NET SDK gerekmez.**
+The sibling of WarpCord, but a separate app: WarpCord tunnels Discord, NetCord tunnels **the
+browser**. No VPS, no account, no VPN for the whole machine. Windows 10/11 (64-bit), admin
+rights and internet are enough. **No Python, no .NET SDK.**
 
-![NetCord arayüzü](docs/ui-preview.png)
+![NetCord window](docs/ui-preview.png)
 
-## Ne yapar
+## What it does
 
-- **Varsayılan tarayıcıyı kendisi bulur** — Windows kayıt defterindeki `http`/`https`
-  ilişkilendirmesinden (ProgId → komut → exe), gerekirse kurulu tarayıcı taramasından.
-- **Yalnızca o tarayıcıyı tüneller** — `brave.exe`, `chrome.exe`, `msedge.exe`, `firefox.exe` ve
-  alt süreçleri. Aynı anda açık olsa bile başka tarayıcılar, Discord, oyunlar, güncellemeler
-  doğrudan gider.
-- **Tüm siteler için geçerli** — Discord'a özel alan adı listesi yok; tarayıcının girdiği her
-  adres tünel kapsamındadır.
-- **DNS'i kaçırmaz** — çözümleme sing-box içinde DoH (1.1.1.1) ile yapılır; ISP'nin zehirli
-  cevabı tarayıcıya ulaşmaz. Sistem DNS ayarlarına **hiç dokunulmaz** (yedek/geri alma derdi yok).
-- **Tek düğme** — kurulu değilse *Kur ve Bağlan*, kapalıysa *Bağlan*, açıksa *Bağlantıyı Kes*.
+- **Finds the default browser itself** — from the Windows `http`/`https` URL association
+  (ProgId → command → exe), with an installed-browser scan as the fallback.
+- **Tunnels only that browser** — `brave.exe`, `chrome.exe`, `msedge.exe`, `firefox.exe` and
+  their child processes. Other browsers, Discord, games and updaters keep going direct even
+  while they are open.
+- **Works for every site** — there is no Discord-only domain list; every address the browser
+  visits is in scope.
+- **Never leaks DNS** — resolution happens inside sing-box over DoH (1.1.1.1); the ISP's
+  poisoned answer never reaches the browser. System DNS settings are **never touched**, so
+  there is nothing to back up or restore.
+- **One button** — *Install and connect* when absent, *Connect* when stopped, *Disconnect* when
+  on.
 
-## Hızlı başlangıç
+## Quick start
 
-1. `dist\NetCord.exe` dosyasını aç (veya `NetCord.bat`).
-2. **Kur ve Bağlan**'a bas, UAC'ı onayla. Ücretsiz WARP cihazı kaydedilir, uçlar denenir, TUN
-   açılır.
-3. Tarayıcıda sekmeleri yenile: **Ctrl+F5**. (Tünel yeni bağlantılara uygulanır.)
-4. Durdurmak için **Bağlantıyı Kes**. Kurulum yerinde kalır, tek tıkla geri açılır.
+1. Open `dist\NetCord.exe` (or `NetCord.bat`).
+2. Press **Install and connect** and accept the UAC prompt. A free WARP device is registered,
+   endpoints are probed and the TUN comes up.
+3. Refresh your browser tabs: **Ctrl+F5**. (The tunnel applies to new connections.)
+4. Press **Disconnect** to stop. The install stays in place; one click brings it back.
 
-| Ne | Dosya |
+| What | File |
 |---|---|
-| Arayüz + tek tık | `dist\NetCord.exe` |
-| Klasik tek tık (konsol) | `NetCord.bat` |
-| Durum | `durum.bat` |
-| Tarayıcı tespiti | `tespit.bat` |
-| Kaldırma | `kaldir.bat` |
+| Window + one click | `dist\NetCord.exe` |
+| Classic one-click (console) | `NetCord.bat` |
+| Status | `durum.bat` |
+| Browser detection | `tespit.bat` |
+| Uninstall | `kaldir.bat` |
 
-## Tarayıcı tespiti
+The launcher names are Turkish on purpose: `durum` = status, `tespit` = detection, `kaldir` =
+uninstall.
 
-Sıra şu:
+## Browser detection
+
+The order is:
 
 1. `HKCU\Software\Microsoft\Windows\Shell\Associations\UrlAssociations\https\UserChoice`
-   (yoksa `http`) → `ProgId`.
-2. `ProgId` → `shell\open\command` (HKCU, sonra HKLM) → komut satırındaki ilk `.exe`.
-3. Exe yoksa `App Paths` ve bilinen kurulum yolları; hâlâ yoksa "kurulu tek tarayıcı" tahmini.
-4. `rundll32`/`dllhost`/AppX gibi kabuk işleyicileri **desteklenmez** ve açıkça söylenir.
+   (then `http`) → `ProgId`.
+2. `ProgId` → `shell\open\command` (HKCU, then HKLM) → the first `.exe` on the command line.
+3. If that exe is missing: `App Paths` and the known install paths; then the "exactly one
+   installed browser" guess.
+4. Shell handlers such as `rundll32`/`dllhost`/AppX are **not supported** and are reported
+   clearly.
 
-Desteklenen aileler: **Chrome, Edge, Brave, Firefox, Opera, Vivaldi, Yandex, Chromium, Thorium**
-(+ bilinmeyen exe'ler için genel kapsam). Kapsam, exe adı **ve** exe klasörü düzenli ifadesiyle
-kurulur; Chrome/Edge'un sürüm alt klasöründen çalışan süreçleri de yakalanır.
+Supported families: **Chrome, Edge, Brave, Firefox, Opera, Vivaldi, Yandex, Chromium,
+Thorium** (plus a generic scope for unknown exes). The scope is built from the exe name **and**
+a regex for the exe folder, so processes running from Chrome/Edge version subfolders are
+caught too.
 
-Belirli bir tarayıcıyı sabitlemek istersen:
+To pin a specific browser:
 
 ```bat
-dist\NetCord.exe --exec connect   :: varsayılanı kendisi bulur
+dist\NetCord.exe --exec connect   :: detects the default itself
 engine\install.ps1 -Mode auto -Browser "C:\Program Files\Mozilla Firefox\firefox.exe"
 engine\detect.ps1 -Exe "C:\...\brave.exe" -Json
 ```
 
-Uygulama, tespit ettiği exe yolunu bağlanırken motora aynen geçirir; yani arayüzde gördüğün
-tarayıcı ile tünellenen tarayıcı aynıdır.
+The window passes the detected exe path to the engine when connecting, so the browser shown in
+the UI is the browser that gets tunneled.
 
-## İki motor
+## Two engines
 
-Türkiye'de Discord gibi siteler DNS zehirlenmesi + SNI filtresiyle engelleniyor; bazı hatlarda
-WARP'ın kendisi de engelli. NetCord ikisini de bilir ve **çalışanı seçer**:
+Sites like Discord are blocked in Türkiye with DNS poisoning plus SNI filtering, and on some
+lines WARP itself is blocked. NetCord knows both and **picks the one that works**:
 
-| Mod | Ne zaman | IP gizlenir | Kapsam |
+| Mode | When | IP hidden | Scope |
 |---|---|---|---|
-| `warp` | Cloudflare WARP hattı TLS taşıyorsa | Evet | Tarayıcının TCP + UDP trafiği |
-| `dpi` | WARP engelliyse (Superonline vb.) | Hayır | Tarayıcının TCP trafiği; TLS ClientHello parçalanır |
-| `auto` (varsayılan) | Her zaman | Duruma göre | Uçlar gerçekten TLS taşıyor mu diye ölçer, taşımıyorsa DPI'a düşer |
+| `warp` | when the Cloudflare WARP path carries TLS | Yes | browser TCP + UDP |
+| `dpi` | when WARP is blocked (Superonline etc.) | No | browser TCP; the TLS ClientHello is fragmented |
+| `auto` (default) | always | depends | measures whether endpoints actually carry TLS, falls back to DPI |
 
-DPI modu TLS el sıkışmasını birden çok TLS kaydına böler (RFC 8446 izin verir); DPI
-"discord.com"u tek kayıtta göremez. Sürücü gerektirmez. **DPI modunda IP gizlenmez**, yalnızca
-SNI tabanlı filtre aşılır. QUIC (UDP/443) proxy'den geçemediği için reddedilir; tarayıcı otomatik
-olarak TCP'ye düşer.
+DPI mode splits the TLS handshake across multiple TLS records (RFC 8446 allows it), so DPI
+cannot see "discord.com" in a single record. No driver required. **DPI mode does not hide your
+IP**; it only defeats SNI-based filtering. QUIC (UDP/443) cannot traverse the proxy and is
+rejected, so browsers fall back to TCP automatically.
 
-## Nasıl çalışır
+## How it works
 
 ```
-Brave.exe + alt süreçleri ─┐
-NetCord.exe               ─┴→ TUN (NetCord) → sing-box ─┬→ warp  (WireGuard, Cloudflare)
-                                                          └→ frag  (127.0.0.1:1081, TLS parçalama)
-diğer tüm süreçler ─────────→ direct (normal hat)
+Brave.exe + child processes ─┐
+NetCord.exe                 ─┴→ TUN (NetCord) → sing-box ─┬→ warp  (WireGuard, Cloudflare)
+                                                            └→ frag  (127.0.0.1:1081, TLS fragmentation)
+everything else ─────────────→ direct (normal route)
 ```
 
-- sing-box bir TUN cihazı açar; yönlendirme **süreç adı + süreç yolu** ile yapılır, alan adı
-  listesiyle değil. Böylece tarayıcının girdiği her site kapsama girer.
-- DNS sorguları TUN içinde yakalanır (`hijack-dns`) ve DoH ile çözülür.
-- `warp` çıkışı ücretsiz bir Cloudflare WARP cihazıdır; `dpi` çıkışı yerel parçalayıcı proxydir.
-- `NetCord.exe` de kapsam içindedir: arayüzün kendi gecikme/IP ölçümü tüneli görür.
+- sing-box opens a TUN device; routing is done by **process name + process path**, not by a
+  domain list, so every site the browser visits is covered.
+- DNS queries are captured inside the TUN (`hijack-dns`) and resolved over DoH.
+- `warp` exits through a free Cloudflare WARP device; `dpi` exits through the local fragmenting
+  proxy.
+- `NetCord.exe` itself is in scope: the window's own latency/IP probes see the tunnel.
 
-## WarpCord ile birlikte
+## Living with WarpCord
 
-NetCord ayrı bir uygulamadır: kendi verisi `C:\ProgramData\NetCord`, kendi görevleri
-(`NetCordTunnel`, `NetCordFrag`, `NetCordHeal`). WarpCord'un verisine, görevlerine veya
-güvenlik duvarı kurallarına dokunmaz.
+NetCord is a separate app: its own data in `C:\ProgramData\NetCord`, its own tasks
+(`NetCordTunnel`, `NetCordFrag`, `NetCordHeal`). It does not touch WarpCord's data, tasks or
+firewall rules.
 
-Ancak iki otomatik yönlendirmeli TUN aynı anda çalışamaz. Bu yüzden **NetCord bağlanırken
-WarpCord'un tünel görevleri geçici olarak devre dışı bırakılır** (silinmez); NetCord'u
-kestiğinde geri açılır ve WarpCord kendi koruyucusuyla tünelini geri getirir. Yani ikisini aynı
-anda kullanmak yerine biri aktif olur — bu bilinçli bir tercihtir.
+Two auto-route TUNs cannot run at the same time. So **while NetCord connects, WarpCord's tunnel
+tasks are temporarily disabled** (not deleted); disconnecting re-enables them and WarpCord's own
+guardian brings its tunnel back. Only one is active at a time — a deliberate choice.
 
-## Arayüz
+## Interface
 
-![Bağlı durum](docs/ui-browser.png)
+![Connected](docs/ui-browser.png)
 
-- **Tarayıcı kartı:** varsayılan tarayıcının gerçek simgesi, adı, exe yolu ve *Yeniden tespit et*.
-- **Canlı durum:** mod, uç, TUN, tünel trafiği (RX/TX), DNS, dış IP, gecikme, son onarım,
-  WarpCord durumu.
-- **Günlük:** İşlem / Tünel / Onarım sekmeleri; kopyala, temizle, otomatik kaydır.
-- **Tepsi:** durum rengi, tünel düşünce bildirim, küçültünce tepsiye in.
-- **Ayarlar** (dişli veya **Ctrl+,**): dil (Türkçe/English), mod (Otomatik/WARP/DPI), tepsi ve
-  bildirimler, otomatik onarım, bu makineye kur, tüneli kaldır.
-- **F5** durumu yeniler.
+- **Browser card:** the real icon of the default browser, its name, exe path and *Detect again*.
+- **Live status:** mode, endpoint, TUN, tunnel traffic (RX/TX), DNS, public IP, latency, last
+  repair, WarpCord state.
+- **Logs:** Action / Tunnel / Repair tabs; copy, clear, auto-scroll.
+- **Tray:** status colour, notification when the tunnel drops, minimise to tray.
+- **Settings** (gear or **Ctrl+,**): language (Türkçe/English), mode (Auto/WARP/DPI), tray and
+  notifications, automatic repair, install on this machine, remove tunnel.
+- **F5** refreshes the status.
 
-![Ayarlar](docs/ui-settings.png)
+![Settings](docs/ui-settings.png)
 
-## Komut satırı
+## Command line
 
 ```bat
-dist\NetCord.exe                          :: arayüz
-dist\NetCord.exe --exec connect           :: başsız bağlan (tespiti kendisi yapar)
-dist\NetCord.exe --exec status            :: başsız durum
+dist\NetCord.exe                          :: the window
+dist\NetCord.exe --exec connect           :: headless connect (detects the browser itself)
+dist\NetCord.exe --exec status            :: headless status
 dist\NetCord.exe --exec disconnect|repair|uninstall
-dist\NetCord.exe --smoke                  :: arayüz duman testi
-dist\NetCord.exe --selftest               :: saf mantık testleri
-dist\NetCord.exe --render ui.png --demo   :: ekran görüntüsü
+dist\NetCord.exe --smoke                  :: GUI smoke test
+dist\NetCord.exe --selftest               :: pure-logic tests
+dist\NetCord.exe --render ui.png --demo   :: screenshot
 
-NetCord.bat                               :: otomatik: tespit et, çalışan modu seç
-engine\install.ps1 -Mode auto|warp|dpi    :: modu zorla
+NetCord.bat                               :: automatic: detect, pick a working mode
+engine\install.ps1 -Mode auto|warp|dpi    :: force a mode
 engine\install.ps1 -Mode auto -Browser "C:\...\firefox.exe"
 engine\install.ps1 -Mode auto -Endpoint 162.159.192.1:2408
-engine\install.ps1 -Mode auto -Force      :: yeni ücretsiz WARP cihazı kaydet
-engine\install.ps1 -DryRun -Mode dpi      :: sistem değiştirmeden config üret + doğrula
-engine\status.ps1 -Json [-Fast]           :: makine okunur durum
-engine\detect.ps1 -Json [-List]           :: tarayıcı tespiti
+engine\install.ps1 -Mode auto -Force      :: register a new free WARP device
+engine\install.ps1 -DryRun -Mode dpi      :: build + validate the config without system changes
+engine\status.ps1 -Json [-Fast]           :: machine-readable status
+engine\detect.ps1 -Json [-List]           :: browser detection
 ```
 
-Çıkış kodları: `install` 0 ok · 2 kullanım · 3 yönetici · 4 tarayıcı yok · 5 indirme/derleme ·
-6 config · 7 çalışma zamanı.
+Exit codes: `install` 0 ok · 2 usage · 3 admin · 4 no browser · 5 download/build · 6 config ·
+7 runtime.
 
-## Dosyalar
+## Files
 
-| Dosya | Görev |
+| File | Purpose |
 |---|---|
-| `dist\NetCord.exe` | Arayüz — tek dosya, motoru içinde taşır |
-| `NetCord.bat` / `durum.bat` / `tespit.bat` / `kaldir.bat` | Klasik konsol yolları |
-| `engine\netcord-core.ps1` | Ortak motor: tespit, X25519 WARP kaydı, uç seçimi, config, görevler, onarım |
-| `engine\install.ps1` | Bağlan/kur; `-DryRun` ile systemsiz doğrulama |
-| `engine\status.ps1` | JSON/insan okunur durum |
-| `engine\detect.ps1` | Tarayıcı tespiti |
-| `engine\disconnect.ps1`, `repair.ps1`, `uninstall.ps1`, `heal.ps1` | Kes / onar / kaldır / koruyucu |
-| `engine\warpfrag\WarpFrag.cs` | DPI motoru: TLS kaydı parçalayan yerel proxy |
-| `gui\` | WPF arayüz kaynağı (`src\*.cs`, `src\*.xaml`, `assets\`) |
-| `build.ps1` | `dist\NetCord.exe` derlemesi |
-| `test\run-all.ps1` | Motor testleri (Windows PowerShell 5.1) |
-| `docs\` | Ekran görüntüleri, `ARCHITECTURE.md` (geliştirici sözleşmesi) |
+| `dist\NetCord.exe` | The window — one file, engine inside |
+| `NetCord.bat` / `durum.bat` / `tespit.bat` / `kaldir.bat` | Classic console routes |
+| `engine\netcord-core.ps1` | Shared engine: detection, X25519 WARP registration, endpoint selection, config, tasks, repair |
+| `engine\install.ps1` | Connect/install; `-DryRun` validates without touching the system |
+| `engine\status.ps1` | JSON and human-readable status |
+| `engine\detect.ps1` | Browser detection |
+| `engine\disconnect.ps1`, `repair.ps1`, `uninstall.ps1`, `heal.ps1` | Disconnect / repair / uninstall / guardian |
+| `engine\warpfrag\WarpFrag.cs` | DPI engine: local proxy that fragments TLS records |
+| `gui\` | WPF source (`src\*.cs`, `src\*.xaml`, `assets\`) |
+| `build.ps1` | Builds `dist\NetCord.exe` |
+| `test\run-all.ps1` | Engine tests (Windows PowerShell 5.1) |
+| `docs\` | Screenshots and `ARCHITECTURE.md` (engine/GUI contract) |
 
-İlk kurulumda sing-box (~33 MB) ve `wintun.dll` indirilir. İndirme istemiyorsan
-`bin\sing-box.exe` ve `bin\wintun.dll` olarak koy; motor önce oraya bakar.
+The first install downloads sing-box (~33 MB) and `wintun.dll`. To skip the download, place
+`bin\sing-box.exe` and `bin\wintun.dll`; the engine looks there first.
 
-Kurulumun sisteme dokunduğu yerler: `C:\ProgramData\NetCord` (ikili dosyalar, config, loglar),
-zamanlanmış görevler (`NetCordTunnel`, gerekirse `NetCordFrag`, `NetCordHeal`) ve güvenlik
-duvarı izinleri. **Sistem DNS'i değiştirilmez.**
+What the install touches: `C:\ProgramData\NetCord` (binaries, config, logs), scheduled tasks
+(`NetCordTunnel`, optionally `NetCordFrag` and `NetCordHeal`) and firewall permissions.
+**System DNS is not changed.**
 
-## Derleme ve test
+## Build and test
 
 ```bat
 powershell -ExecutionPolicy Bypass -File build.ps1 -Smoke
@@ -176,50 +191,51 @@ powershell -ExecutionPolicy Bypass -File test\run-all.ps1
 dist\NetCord.exe --selftest
 ```
 
-Windows ile gelen C# derleyicisi yeterlidir; imzalama yoksa Smart App Control imzasız exe'yi
-engelleyebilir (WarpCord'daki gibi).
+The C# compiler that ships with Windows is enough. Without code signing, Smart App Control may
+block the unsigned exe (same as WarpCord).
 
-## Sorun giderme
+## Troubleshooting
 
-| Belirti | İlk bakılacak |
+| Symptom | First place to look |
 |---|---|
-| "Varsayılan tarayıcı tespit edilemedi" | Windows **Ayarlar → Uygulamalar → Varsayılan uygulamalar**'dan bir tarayıcı seç; `tespit.bat` ile doğrula |
-| Bağlandı ama site açılmıyor | Sekmeleri yenile (Ctrl+F5). DPI modunda bazı siteler QUIC ister; tarayıcı TCP'ye düşer, birkaç saniye sürebilir |
-| WARP seçildi ama yavaş | Uç değiştir: Ayarlar → mod WARP, `-Endpoint` ile başka uç; ya da modu DPI yap |
-| IP değişmedi | DPI modu IP gizlemez; WARP modu gerekir |
-| "SORUN VAR" | **Onar**; olmazsa Günlük → Tünel/Onarım, `durum.bat` |
-| Kurulum başarısız | `C:\ProgramData\NetCord\install.log` ve `tunnel.log` |
-| WarpCord açılmıyor | NetCord bağlıyken WarpCord görevleri duraklatılmıştır; NetCord'u kes, WarpCord kendini toparlar |
-| Antivirüs/SAC uyarısı | TUN sürücüsü + imzasız `sing-box.exe`/`warp-frag.exe`; `wintun.dll` resmî ve imzalıdır |
-| Kurumsal ağ / proxy | DoH ve WARP engelli olabilir; `bin\` klasörüne ikilileri koyup DPI modunu dene |
+| "Default browser could not be detected" | Pick a browser in Windows **Settings → Apps → Default apps**, then check with `tespit.bat` |
+| Connected but a site will not open | Refresh the tabs (Ctrl+F5). In DPI mode some sites want QUIC; the browser falls back to TCP, which can take a few seconds |
+| WARP is selected but slow | Change the endpoint: Settings → WARP mode, `-Endpoint` with another address; or switch the mode to DPI |
+| IP did not change | DPI mode does not hide your IP; WARP mode does |
+| "PROBLEM" | **Repair**; then Logs → Tunnel/Repair and `durum.bat` |
+| Install failed | `C:\ProgramData\NetCord\install.log` and `tunnel.log` |
+| WarpCord stopped working | While NetCord is connected its tasks are paused; disconnect NetCord and WarpCord recovers itself |
+| Antivirus/SAC warning | TUN driver plus unsigned `sing-box.exe`/`warp-frag.exe`; `wintun.dll` is official and signed |
+| Corporate network / proxy | DoH and WARP may be blocked; put the binaries in `bin\` and try DPI mode |
 
-Daha derin: `engine\status.ps1`, `C:\ProgramData\NetCord\*.log`,
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (motor/arayüz sözleşmesi).
+Deeper: `engine\status.ps1`, `C:\ProgramData\NetCord\*.log`,
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (engine/GUI contract).
 
-## Sınırlar
+## Limitations
 
-- Yalnızca **varsayılan tarayıcı** kapsanır. Uygulama içi tarayıcılar (WebView2), Discord ve
-  diğer masaüstü uygulamaları kapsam dışıdır — onlar için WarpCord var.
-- WARP çıkışı Cloudflare'dir; bankacılık, bazı yayın servisleri ve captcha'lar WARP IP'sini
-  reddedebilir. DPI modu IP gizlemez.
-- Varsayılan tarayıcı değişirse NetCord yeniden bağlanmalıdır (arayüz *Yeniden tespit et* ile
-  gösterir; bağlanırken güncel tarayıcıyı motora geçirir).
+- Only the **default browser** is covered. In-app browsers (WebView2), Discord and other
+  desktop apps are out of scope — that is what WarpCord/NestOfNET is for.
+- WARP exits through Cloudflare: banking, some streaming services and captchas may reject the
+  WARP IP. DPI mode does not hide your IP.
+- If the default browser changes, reconnect NetCord (the UI shows *Detect again*; connect passes
+  the current browser to the engine).
 
-## Bu makinede doğrulananlar
+## Verified on this machine
 
-- Motor testleri: **101/101** (Windows PowerShell 5.1), arayüz selftest: **123/123**, duman
-  testi: **0**.
-- `-DryRun` (WARP ve DPI) configleri `sing-box 1.14.4 check` ile geçti.
-- Canlı test: `auto` → **WARP 162.159.192.2:2408**; tarayıcı kapsamındaki süreç
-  `warp=on` / `104.28.249.207` (Cloudflare) alırken aynı anda çalışan `curl.exe`
-  `warp=off` / `78.186.244.156` (gerçek hat) aldı. sing-box günlüğünde tarayıcı bağlantıları
-  `endpoint/wireguard[warp]`, diğerleri `outbound/direct`.
-- NetCord kesildikten sonra WarpCord görevleri geri açıldı; WarpCord durumu **SAĞLIKLI**.
+- Engine tests: **101/101** (Windows PowerShell 5.1), GUI selftest: **123/123**, smoke test: **0**.
+- `-DryRun` configs (WARP and DPI) passed `sing-box 1.14.4 check`.
+- Live: `auto` → **WARP 162.159.192.2:2408**; the process in browser scope got `warp=on` /
+  `104.28.249.207` (Cloudflare) while a `curl.exe` running at the same time got `warp=off` /
+  `78.186.244.156` (the real line). In the sing-box log browser connections used
+  `endpoint/wireguard[warp]`, everything else `outbound/direct`.
+- After disconnecting NetCord, WarpCord's tasks came back and WarpCord reported **HEALTHY**.
 
-## Sorumluluk reddi
+Release notes: [CHANGELOG.md](CHANGELOG.md) (Turkish).
 
-Kendi kullanımın için geliştirildi; kendi riskinle ve bulunduğun yerin yasalarına uygun kullan.
-Discord, Cloudflare veya Brave/Google/Mozilla ile bağlantılı değildir. WARP ücretsiz bir
-Cloudflare servisidir, çalışma garantisi yoktur.
+## Disclaimer
 
-MIT lisanslı.
+Built for personal use; use it at your own risk and in line with the law where you are. Not
+affiliated with Discord, Cloudflare or Brave/Google/Mozilla. WARP is a free Cloudflare service
+with no guarantee of availability.
+
+MIT licensed.
