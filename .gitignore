@@ -1,5 +1,6 @@
 # generated binaries and runtime data
-bin/
+bin/*
+!bin/sing-box.exe
 dist/*
 !dist/NetCord.exe
 *.log
@@ -11,3 +12,4 @@ crash.log
 __pycache__/
 *.tmp
 old/
+
