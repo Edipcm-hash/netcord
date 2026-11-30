@@ -10,3 +10,4 @@ ui.json
 crash.log
 __pycache__/
 *.tmp
+old/
